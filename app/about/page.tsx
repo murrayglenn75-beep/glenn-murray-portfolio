@@ -1,5 +1,6 @@
 ﻿import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
+import { locationAndAvailability } from "@/data/profile";
 import { pageMetadata } from "@/lib/metadata";
 import {
   focusAreas,
@@ -68,8 +69,8 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
           <p className="eyebrow">Personal context</p>
           <div>
-            <h2 className="display-heading">Based in Brazil. Working internationally.</h2>
-            <div className="mt-7 flex flex-wrap gap-3 text-sm text-slate-300"><span className="rounded-full border border-white/10 px-4 py-2">Irish</span><span className="rounded-full border border-white/10 px-4 py-2">Based in São Paulo, Brazil</span><span className="rounded-full border border-white/10 px-4 py-2">Available for remote international work</span><span className="rounded-full border border-white/10 px-4 py-2">Fluent English</span></div>
+            <h2 className="display-heading">{locationAndAvailability}</h2>
+            <div className="mt-7 flex flex-wrap gap-3 text-sm text-slate-300"><span className="rounded-full border border-white/10 px-4 py-2">Irish</span><span className="rounded-full border border-white/10 px-4 py-2">Fluent English</span></div>
           </div>
         </div>
       </Section>

@@ -24,5 +24,9 @@ export type Project = {
   demoUrl?: string;
   repositoryUrl?: string;
   videoUrl?: string;
+  evidenceUrl?: string;
+  role?: string;
+  whatWasTested?: string;
+  verificationLimits?: string;
   sections: Record<string, string>;
 };

@@ -1,14 +1,16 @@
 export const profile = {
   name: "Glenn Murray",
-  headline: "Forward Deployed Engineer | AI Product Engineer | AI Systems Architect",
-  seoTitle: "Glenn Murray | Forward Deployed Engineer | AI Product Engineer | AI Systems Architect",
-  location: "São Paulo, Brazil",
+  headline: "AI Product Engineer",
+  seoTitle: "Glenn Murray | AI Product Engineer in Ireland",
+  location: "Ireland",
   nationality: "Irish / EU Citizen",
   languages: ["Native English", "Basic Portuguese"],
-  availability: ["Remote", "Hybrid", "International", "Full working overlap with US East Coast hours", "UK overlap"],
-  summary: "Forward Deployed Engineer, AI Product Engineer, and AI Systems Architect building deterministic-first AI systems from architecture through validation and deployment for accountable operational decisions.",
+  availability: "open to hybrid or remote roles",
+  summary: "AI product engineer in Ireland with an industrial engineering and AI evaluation background. Explore agent security and full-stack product case studies.",
   introduction: "My background in Industrial and Systems Engineering enables me to combine systems thinking, process optimisation, and software engineering to build trustworthy AI applications that solve real operational problems.",
 };
+
+export const locationAndAvailability = `${profile.location} · ${profile.availability}`;
 
 export const primaryContactEmail = "murrayglenn75@gmail.com";
 
