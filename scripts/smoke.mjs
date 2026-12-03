@@ -21,14 +21,18 @@ try {
   }
   assert.ok(ready, "Production server did not become ready");
   const cases = [
-    ["/", ["/projects/ai-authority-kernel", "/projects/fluxo"]],
-    ["/projects", ["AI Authority Kernel", "Fluxo"]],
-    ["/projects/ai-authority-kernel", ["https://github.com/murrayglenn75-beep/ai-authority-kernel", "Release candidate"]],
-    ["/projects/fluxo", ["https://fluxo-fintech-xi.vercel.app/", "Sandbox demo"]],
-    ["/contact", ["Contact"]],
-    ["/resume", ["/glenn-murray-resume.pdf"]],
+    ["/", ["AI Product Engineer", "Ireland", "View selected work", "Contact me", "View résumé", "Browse all projects"]],
+    ["/projects", ["AI Authority Kernel", "Fluxo", "Signet"]],
+    ["/projects/ai-authority-kernel", ["https://github.com/murrayglenn75-beep/ai-authority-kernel/blob/main/docs/REVIEWER_QUICKSTART.md", "Release candidate", "My role", "What was tested", "Limits"]],
+    ["/projects/fluxo", ["https://fluxo-fintech-xi.vercel.app/", "https://github.com/murrayglenn75-beep/fluxo/blob/main/docs/REVIEWER_QUICKSTART.md", "Sandbox demo", "My role", "What was tested", "Limits", "demo data and moves no real funds"]],
+    ["/contact", ["Get in touch", "Ireland", "hybrid or remote"]],
+    ["/resume", ["Résumé", "Ireland", "hybrid or remote", "Professional experience"]],
+    ["/about", ["About Glenn Murray", "Ireland", "hybrid or remote"]],
+    ["/engineering-approach", ["Engineering Approach"]],
+    ["/ai-systems-and-methods", ["Systems"]],
+    ["/certifications", ["Certifications"]],
     ["/robots.txt", ["User-Agent:"]],
-    ["/sitemap.xml", ["/projects/fluxo"]],
+    ["/sitemap.xml", ["https://glenn-murray-portfolio.vercel.app/projects/fluxo"]],
   ];
   for (const [pathname, expected] of cases) {
     const response = await fetch(origin + pathname, { redirect: "error", signal: AbortSignal.timeout(5000) });
@@ -36,8 +40,22 @@ try {
     assert.ok(response.headers.has("content-security-policy"), `Missing CSP: ${pathname}`);
     const html = await response.text();
     for (const fragment of expected) assert.ok(html.includes(fragment), `Missing ${fragment} on ${pathname}`);
+    if (["/", "/about", "/resume", "/contact"].includes(pathname)) {
+      assert.doesNotMatch(html, /S[aã]o Paulo|full working overlap|US East Coast|glenn-portfolio\.vercel\.app/i, pathname);
+    }
+    if (pathname === "/") {
+      const selection = html.match(/data-testid="selected-projects"[^>]*>(.*?)<\/section>/s)?.[1];
+      assert.ok(selection?.includes("/projects/fluxo") && selection?.includes("/projects/ai-authority-kernel"), "homepage selected cases");
+      assert.equal((selection.match(/<article/g) || []).length, 2, "exactly two featured cases");
+      assert.match(html, /rel="canonical" href="https:\/\/glenn-murray-portfolio\.vercel\.app\/?"/);
+    }
     console.log(`Pass: ${pathname}`);
   }
+  const legacyResume = await fetch(origin + "/glenn-murray-resume.pdf", { redirect: "manual", signal: AbortSignal.timeout(5000) });
+  assert.equal(legacyResume.status, 307, "legacy résumé PDF should redirect temporarily");
+  assert.equal(legacyResume.headers.get("location"), "/resume");
+  await legacyResume.body?.cancel();
+  console.log("Pass: legacy résumé PDF redirects to the current HTML résumé");
   const missing = await fetch(origin + "/projects/does-not-exist", { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404);
   await missing.body?.cancel();

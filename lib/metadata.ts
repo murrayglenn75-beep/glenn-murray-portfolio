@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const fallbackSiteUrl = "https://glenn-portfolio.vercel.app";
+const fallbackSiteUrl = "https://glenn-murray-portfolio.vercel.app";
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || fallbackSiteUrl;
 
 export function pageMetadata(title: string, description: string, canonicalPath: string): Metadata {
