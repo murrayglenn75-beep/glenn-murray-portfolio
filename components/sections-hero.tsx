@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
@@ -23,7 +24,7 @@ export function Hero() {
         </div>
         <div className="surface mx-auto w-full max-w-[360px] rounded-2xl p-6">
           <div className="flex items-center gap-4">
-            <img src="https://avatars.githubusercontent.com/u/295481264?v=4" alt="Glenn Murray's GitHub profile photo" width="88" height="88" className="h-[88px] w-[88px] rounded-full border border-white/20 object-cover" />
+            <Image src="/images/glenn-murray-profile.webp" alt="Glenn Murray" width={88} height={88} unoptimized className="h-[88px] w-[88px] rounded-full border border-white/20 object-cover" />
             <div><p className="font-semibold text-white">Glenn Murray</p><p className="mt-1 text-sm text-slate-400">AI systems &amp; product engineering</p></div>
           </div>
           <p className="technical-label mt-8">Featured engineering work</p>
