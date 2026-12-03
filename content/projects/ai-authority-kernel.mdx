@@ -1,0 +1,39 @@
+---
+slug: ai-authority-kernel
+title: AI Authority Kernel
+positioning: An independent authorization boundary for AI tool requests.
+summary: A release candidate that lets an AI propose an action without giving it the power to authorize itself.
+stack: Python, Capability authorization, PostgreSQL, Mutual TLS, GitHub Actions
+challenge: Keep credentials and execution authority outside the model, including when a request is duplicated or the outcome is uncertain.
+featured: true
+category: Flagship Systems
+order: 0
+maturity: Release candidate
+repositoryUrl: https://github.com/murrayglenn75-beep/ai-authority-kernel
+---
+## Executive Summary
+The AI Authority Kernel independently verifies an exact tool request before a separate broker can carry it out. It records the decision and checks the outcome without treating the model's explanation as evidence.
+## Business Problem
+An AI agent with broad tool credentials can turn a mistaken request into a real effect. Operations teams need the software boundary to enforce approval, rather than asking the model to enforce its own rules.
+## Requirements
+Deny by default, bind approval to one exact request, isolate credentials, reject duplicate use, and leave an auditable record.
+## Architecture
+The gateway issues a scoped capability. A separate verifier checks the request and its authority before an isolated broker can use a provider credential. Ambiguous outcomes can be quarantined for reconciliation.
+## Technology Stack
+Python, capability authorization, PostgreSQL, mutual TLS, and GitHub Actions.
+## Engineering Decisions
+The same action must stay identifiable from the request through the approval and recorded result. Provider credentials stay outside the model and the gateway.
+## AI Usage Boundaries
+The model may propose an action. It cannot grant its own permission, hold provider credentials, or mark an effect as verified.
+## Challenges
+An interruption can leave an external effect unknown even when the local process failed. Retrying blindly can duplicate that effect.
+## Testing
+The repository includes reviewer instructions and automated authorization, replay, and recovery checks. Start with the reviewer quick start in the README and check Actions for the exact revision.
+## Validation
+Repository tests and local simulations demonstrate specific tested conditions. They do not establish independently audited production operation or complete remote provider recovery.
+## Deployment Status
+Public source and release-candidate evidence are available. No independently audited production deployment is claimed.
+## Lessons Learned
+Separate the ability to suggest an action from the authority to carry it out, and keep an explicit state for uncertainty.
+## Future Improvements
+Run interruption and reconciliation scenarios across independently operated gateway, verifier, broker, and audit services.

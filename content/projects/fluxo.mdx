@@ -1,0 +1,40 @@
+---
+slug: fluxo
+title: Fluxo
+positioning: A mobile-first sandbox for fintech product engineering.
+summary: A working demo for exploring transfers, activity, budgeting, and cards with deterministic controls behind the interface.
+stack: TypeScript, Next.js, PostgreSQL, Supabase, Capacitor, GitHub Actions
+challenge: Make the demo easy to try while keeping financial state changes exact, reviewable, and separate from AI-generated explanations.
+featured: true
+category: Flagship Systems
+order: 0
+maturity: Sandbox demo
+demoUrl: https://fluxo-fintech-xi.vercel.app/
+repositoryUrl: https://github.com/murrayglenn75-beep/fluxo
+---
+## Executive Summary
+Fluxo shows how a mobile banking-style experience can handle review, validation, and exact monetary amounts in a test environment.
+## Business Problem
+A fintech prototype needs more than polished screens. It should make clear what the user is approving and what keeps a duplicate request from applying twice.
+## Requirements
+Provide a mobile-first demo with transfer review, visible results, transparent account activity, and a clear separation between sandbox and live financial infrastructure.
+## Architecture
+The web application uses a deterministic sandbox ledger and validation layer. The repository separately documents authenticated server and database boundaries, and a sandbox native export.
+## Technology Stack
+TypeScript, Next.js, PostgreSQL, Supabase, Capacitor, and GitHub Actions.
+## Engineering Decisions
+Use integer minor units for monetary inputs and require explicit review before a sandbox transfer. Keep historical import and explanation features separate from payment authorization.
+## AI Usage Boundaries
+The demo assistant explains sandbox data. It does not get authority to settle a payment, connect to bank infrastructure, or control real funds.
+## Challenges
+Demo navigation and appearance preferences must behave consistently across routes, new browser sessions, and a refresh.
+## Testing
+The repository documents sandbox, mobile, PostgreSQL and browser release checks. Consult the reviewer quick start and the CI run for the specific change being inspected.
+## Validation
+For a short walkthrough, open the demo, inspect Activity, then review a sandbox transfer. Published branch checks do not establish that a draft shipped or that a real provider was tested.
+## Deployment Status
+A public sandbox with demo data is available. It does not settle real Pix payments, issue real cards, or connect to live Open Finance providers.
+## Lessons Learned
+A release needs a complete, repeatable user journey as well as a passing financial state test.
+## Future Improvements
+Validate appearance persistence and the full demo journey on mobile, then publish the exact commit and preview evidence.
