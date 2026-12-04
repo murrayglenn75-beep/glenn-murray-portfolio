@@ -24,7 +24,7 @@ try {
     ["/", ["AI Product Engineer", "Ireland", "View selected work", "Contact me", "View résumé", "Browse all projects"]],
     ["/projects", ["AI Authority Kernel", "Fluxo", "Signet"]],
     ["/projects/ai-authority-kernel", ["https://github.com/murrayglenn75-beep/ai-authority-kernel/blob/main/docs/REVIEWER_QUICKSTART.md", "Release candidate", "My role", "What was tested", "Limits"]],
-    ["/projects/fluxo", ["https://fluxo-fintech-xi.vercel.app/", "https://github.com/murrayglenn75-beep/fluxo/blob/main/docs/REVIEWER_QUICKSTART.md", "Sandbox demo", "My role", "What was tested", "Limits", "demo data and moves no real funds"]],
+    ["/projects/fluxo", ["https://fluxo-fintech-xi.vercel.app/", "https://github.com/murrayglenn75-beep/fluxo/blob/main/docs/REVIEWER_QUICKSTART.md", "Sandbox demo", "My role", "What was tested", "Limits", "demo data and moves no real funds", "Watch transfer walkthrough", "Walkthrough transcript", "/demos/fluxo-transfer.mp4", "/demos/fluxo-transfer.en.vtt"]],
     ["/contact", ["Get in touch", "Ireland", "hybrid or remote"]],
     ["/resume", ["Résumé", "Ireland", "hybrid or remote", "Professional experience"]],
     ["/about", ["About Glenn Murray", "Ireland", "hybrid or remote"]],
@@ -49,8 +49,32 @@ try {
       assert.equal((selection.match(/<article/g) || []).length, 2, "exactly two featured cases");
       assert.match(html, /rel="canonical" href="https:\/\/glenn-murray-portfolio\.vercel\.app\/?"/);
     }
+    if (pathname === "/projects/fluxo") {
+      assert.match(response.headers.get("content-security-policy"), /media-src 'self'/);
+      assert.match(html, /<video[^>]*controls/);
+      assert.doesNotMatch(html, /<video[^>]*autoplay/i);
+      assert.ok(html.includes('href="#transfer-walkthrough"') && html.includes('id="transfer-walkthrough"'));
+    }
+    if (pathname === "/projects/ai-authority-kernel") assert.doesNotMatch(html, /<video/);
     console.log(`Pass: ${pathname}`);
   }
+  const media = await fetch(origin + "/demos/fluxo-transfer.mp4", {
+    headers: { Range: "bytes=0-31" },
+    redirect: "error",
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(media.status, 206, "video should support seeking with partial HTTP responses");
+  assert.match(media.headers.get("content-type"), /^video\/mp4/);
+  const bytes = Buffer.from(await media.arrayBuffer());
+  assert.equal(bytes.length, 32);
+  assert.equal(bytes.toString("ascii", 4, 8), "ftyp", "asset is not an MP4");
+  const captions = await fetch(origin + "/demos/fluxo-transfer.en.vtt", { signal: AbortSignal.timeout(5000) });
+  assert.equal(captions.status, 200);
+  assert.match(await captions.text(), /^WEBVTT\r?\n/);
+  const poster = await fetch(origin + "/demos/fluxo-transfer.webp", { method: "HEAD", signal: AbortSignal.timeout(5000) });
+  assert.equal(poster.status, 200);
+  assert.match(poster.headers.get("content-type"), /^image\/webp/);
+  console.log("Pass: Fluxo media, poster, captions and range requests");
   const legacyResume = await fetch(origin + "/glenn-murray-resume.pdf", { redirect: "manual", signal: AbortSignal.timeout(5000) });
   assert.equal(legacyResume.status, 307, "legacy résumé PDF should redirect temporarily");
   assert.equal(legacyResume.headers.get("location"), "/resume");

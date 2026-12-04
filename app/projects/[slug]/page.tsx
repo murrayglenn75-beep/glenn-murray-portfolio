@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyLayout } from "@/components/projects/case-study-layout";
+import { FluxoWalkthrough, fluxoWalkthroughId } from "@/components/projects/fluxo-walkthrough";
 import { pageMetadata } from "@/lib/metadata";
 import { getProject, getProjects } from "@/lib/projects";
 
@@ -25,5 +26,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const index = projects.findIndex((project) => project.slug === slug);
   const project = projects[index];
   if (!project) notFound();
-  return <CaseStudyLayout project={project} previousProject={projects[index - 1]} nextProject={projects[index + 1]} />;
+  const walkthrough = slug === "fluxo" ? { id: fluxoWalkthroughId, content: <FluxoWalkthrough /> } : undefined;
+  return <CaseStudyLayout project={project} previousProject={projects[index - 1]} nextProject={projects[index + 1]} walkthrough={walkthrough} />;
 }

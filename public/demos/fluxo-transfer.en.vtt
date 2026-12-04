@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.365
+Open the local Fluxo sandbox in demo mode.
+
+00:00:09.365 --> 00:00:19.031
+Set up a Pix transfer of R$12.34 to Demo Coffee Shop.
+
+00:00:19.031 --> 00:00:28.050
+Review the recipient, amount and zero fee.
+The sandbox balance has not changed.
+
+00:00:28.050 --> 00:00:36.272
+Confirm the transfer.
+Fluxo shows the completed sandbox receipt.
+
+00:00:36.272 --> 00:00:45.000
+After reloading Activity, the transfer appears once.
