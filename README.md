@@ -1,96 +1,34 @@
-# Glenn Murray — AI Systems & Forward Deployed Engineering
+# Glenn Murray | AI Product Engineer
 
-## 30-second overview
+**[Open the portfolio](https://glenn-murray-portfolio.vercel.app/)** · [All case studies](https://glenn-murray-portfolio.vercel.app/projects) · [Résumé](https://glenn-murray-portfolio.vercel.app/resume) · [Contact](https://glenn-murray-portfolio.vercel.app/contact)
 
-I am an **AI systems and product engineer focused on making AI useful without giving it unchecked authority**. I build production-oriented applications where deterministic software establishes identity, state, policy, evidence, and permissions before an AI model is allowed to influence an outcome.
+I build AI products and agent workflows that keep people in control of important decisions. My background in industrial engineering and AI evaluation shapes how I map workflows, test failures and handle handoffs. I’m based in Ireland and open to hybrid or remote roles.
 
-This portfolio brings together my work in **agent security, applied AI, fintech, operations systems, adversarial testing, and full-stack product engineering**. Each flagship repository includes the implementation boundary, evidence of what was tested, and clear limitations rather than treating a demo as a production claim.
+## Start with these two projects
 
+### AI Authority Kernel (AAK) · Agent security release candidate
 
-I build applied AI systems where **models can propose, but deterministic controls decide what is allowed to execute**.
+I designed an authorization boundary that checks a specific tool request before it can be carried out. The published review material covers request binding, repeat use, rejection and recovery. These checks cover documented local conditions and simulations, not an independently audited production service.
 
-My work focuses on secure agent execution, evidence provenance, auditable decision boundaries, adversarial testing, and production-oriented product engineering across Python and TypeScript.
+[Case study](https://glenn-murray-portfolio.vercel.app/projects/ai-authority-kernel) · [Source](https://github.com/murrayglenn75-beep/ai-authority-kernel) · [Reviewer quick start](https://github.com/murrayglenn75-beep/ai-authority-kernel/blob/main/docs/REVIEWER_QUICKSTART.md)
 
-## Flagship projects
+### Fluxo · Mobile fintech sandbox
 
-### [AI Authority Kernel (AAK)](https://github.com/murrayglenn75-beep/ai-authority-kernel)
-**Security-first authority enforcement for AI agents and tool execution.**
+I built a mobile-first demo that lets people check a payment before approving it, then inspect the receipt and Activity. The 45-second recording shows a fictional Pix transfer, explicit approval, a sandbox receipt and one matching entry after reloading Activity. It was recorded on the local [release candidate](https://github.com/murrayglenn75-beep/fluxo/pull/62) at `a466ec6`. The separate public sandbox may run a different build. No real money moves.
 
-A deny-by-default execution boundary that separates model intent from executable authority. It uses narrowly scoped capabilities, independent verification, replay protection, audit receipts, brokered credentials, mTLS service boundaries, and fail-closed behavior.
+[Watch the recorded walkthrough](https://glenn-murray-portfolio.vercel.app/projects/fluxo#transfer-walkthrough) · [Open the public sandbox](https://fluxo-fintech-xi.vercel.app/) · [Source](https://github.com/murrayglenn75-beep/fluxo) · [Reviewer quick start](https://github.com/murrayglenn75-beep/fluxo/blob/main/docs/REVIEWER_QUICKSTART.md)
 
-**Engineering signals:** Python · authorization · agent security · OPA-style policy · SPIFFE-shaped identity · cryptographic audit · adversarial testing
+## More work
 
----
+The [project catalogue](https://glenn-murray-portfolio.vercel.app/projects) keeps the wider portfolio accessible. For related research, [Brain-AI](https://github.com/murrayglenn75-beep/Brain-AI) makes selected evidence and architectural notes public while retaining the trusted core privately.
 
-### [Ethical Hacker](https://github.com/murrayglenn75-beep/ethical-hacker)
-**Architecture-aware defensive security analysis for modern software and AI systems.**
+## Run this site locally
 
-A local-first scanner that builds a security graph from a real codebase, identifies risky attack paths, classifies findings by confidence, produces SARIF, and applies `PASS / WARN / FAIL` build gating.
+This repository is the Next.js portfolio site. The projects above live in separate repositories. Use Node.js 22 or later:
 
-**Engineering signals:** Node.js · AppSec · AI security · attack graphs · MCP/tool surfaces · SARIF · CI security gates
+```sh
+npm ci
+npm run dev
+```
 
----
-
-### [Fluxo](https://github.com/murrayglenn75-beep/fluxo)
-**AI-native fintech sandbox with deterministic financial controls.**
-
-A mobile-first fintech product sandbox covering Pix-style transfers, cards, budgets, goals, statements, QR request flows, local assistant summaries, and Android/iOS Capacitor builds. Financial state transitions use exact integer money handling, validation, duplicate protection, and explicit review steps.
-
-**Engineering signals:** TypeScript · Next.js · fintech · Capacitor · mobile · deterministic ledger logic · GitHub Actions
-
----
-
-### [Brain AI](https://github.com/murrayglenn75-beep/Brain-AI)
-**Experimental epistemic-control architecture for AI agents.**
-
-Research-oriented architecture for reasoning over uncertain or conflicting evidence while keeping model output separate from execution authority. The public repository contains architecture and selected validation evidence while security-sensitive core mechanisms remain private.
-
-**Engineering signals:** AI evaluation · Bayesian evidence resolution · provenance · ambiguity handling · adversarial simulation · secure agent boundaries
-
----
-
-### [Signet](https://github.com/murrayglenn75-beep/signet)
-**Verified operations kernel with deterministic signals and hash-chained events.**
-
-Explores deterministic operational state, tamper-evident event history, and AI narration over verified signals.
-
-**Live demo:** https://signet-chi.vercel.app
-
-## What I optimize for
-
-- **Authority before autonomy** — models do not receive unrestricted execution power.
-- **Deterministic state before AI narration** — critical state is computed and verified outside the model.
-- **Evidence over claims** — tests, attack campaigns, audit records, and reproducible checks back engineering assertions.
-- **Fail closed** — ambiguous authority, replay, malformed requests, and incomplete audit state block or quarantine execution.
-- **Adversarial validation** — systems are tested against misuse, boundary failures, concurrency, poisoning, and privilege expansion.
-- **Product delivery** — security architecture is paired with usable interfaces, APIs, dashboards, mobile builds, and deployment workflows.
-
-## Core stack
-
-**Languages:** Python · TypeScript · JavaScript · SQL  
-**Application:** Next.js · Node.js · Supabase · Firebase · Vercel · Capacitor  
-**AI systems:** LLM/agent architecture · RAG · tool execution · MCP · evaluation · prompt/security boundaries  
-**Security:** authorization · provenance · audit chains · replay protection · workload identity · red teaming · SARIF  
-**Engineering:** GitHub Actions · testing · architecture docs · reproducible verification · API design
-
-## Current direction
-
-I am especially interested in **Forward Deployed Engineering, Applied AI Engineering, AI Systems Engineering, Solutions Architecture, and AI Security** roles where AI must operate against real data, tools, APIs, users, and business constraints.
-
-## Selected credentials
-
-- Google AI Professional Certificate
-- Claude Code in Action — Anthropic
-- Google AI for App Deployment
-- AI Agents with Model Context Protocol — Vanderbilt
-- Google Prompting Essentials
-- Google AI Essentials
-- Stanford Online — Introduction to Statistics
-- Duke — Data Science Math Skills
-
-## Contact
-
-- [LinkedIn](https://www.linkedin.com/in/glenn-patrick-murray/)
-- [GitHub](https://github.com/murrayglenn75-beep)
-
-> The repositories above distinguish between demonstrated behavior, experimental validation, and production claims. Where a project is a sandbox or research system, its README states that boundary explicitly.
+Open [localhost:3000](http://localhost:3000). Before proposing changes, run `npm run lint`, `npm run build`, `npm exec -- tsc --noEmit` and `node scripts/smoke.mjs`. The smoke checks use the production build and cover the case-study routes, walkthrough media and résumé redirect.
